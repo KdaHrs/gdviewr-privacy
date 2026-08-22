@@ -76,7 +76,7 @@
 </table>
 </div>
 
-<p>ファイルの識別子は Google Drive がファイルに付けている ID です。ファイルの中身、ファイル名、閲覧の日時は保存しません。</p>
+<p>ファイルの識別子は Google Drive がファイルに付けている ID です。手元のファイル（<code>file://</code> で開いたもの）の場合は、そのファイルの場所を鍵にします。ファイルの中身、ファイル名、閲覧の日時は保存しません。</p>
 
 <p>Chrome の設定から本拡張を削除すると、これらの保存内容も消えます。</p>
 
@@ -96,6 +96,8 @@
 <p>取得はブラウザに保存されている Google のログイン情報（Cookie）を使って行います。つまり<strong>その利用者が閲覧できるファイルだけ</strong>が読めます。本拡張が閲覧の権限を増やすことはありません。権限のないファイルを開こうとすると、Google が拒否します。</p>
 
 <p>取得した中身は、そのタブの中で整形して表示するだけで、どこにも送りません。開発者のサーバーは存在しません。</p>
+
+<p>手元のファイル（<code>file://</code> で開いた <code>.md</code>）については、通信が一切発生しません。ブラウザがすでに画面に出しているテキストをそのまま読み取って整形します。</p>
 
 <h2 id="ja-third">資料の中身によって起きる通信</h2>
 
@@ -121,11 +123,12 @@
 <tr><td><code>storage</code></td><td>上に書いた表示の設定と読んでいた位置を保存するため</td></tr>
 <tr><td><code>https://drive.google.com/*</code></td><td>Drive のプレビュー画面で、開かれているファイルを見分け、整形した表示を重ねるため</td></tr>
 <tr><td><code>https://drive.usercontent.google.com/*</code></td><td>資料の中身を取得するため</td></tr>
+<tr><td><code>file:///*</code></td><td>手元の <code>.md</code> を整形するため。ブラウザが画面に出しているテキストを読み取ります。Chrome の決まりで、利用者が <code>chrome://extensions</code> で「ファイルの URL へのアクセスを許可する」を入れるまでこの権限は働きません</td></tr>
 </tbody>
 </table>
 </div>
 
-<p>他のサイトを読む権限は求めていません。閲覧履歴、タブの一覧、位置情報、連絡先、入力内容にも触れません。</p>
+<p>他のサイトを読む権限は求めていません。閲覧履歴、タブの一覧、位置情報、連絡先、入力内容にも触れません。手元のファイルについては、利用者が自分で開いたもの以外を探したり一覧にしたりすることはなく、<code>.md</code> 系の拡張子以外には何もしません。</p>
 
 <h2 id="ja-change">このポリシーの変更</h2>
 
@@ -162,7 +165,7 @@
 </table>
 </div>
 
-<p>The file identifier is the ID that Google Drive assigns to a file. File contents, file names, and access timestamps are not stored.</p>
+<p>The file identifier is the ID that Google Drive assigns to a file. For a local file opened with a <code>file://</code> URL, its path is used as the key instead. File contents, file names, and access timestamps are not stored.</p>
 
 <p>Removing the extension from Chrome removes this data as well.</p>
 
@@ -182,6 +185,8 @@
 <p>The fetch uses the Google session cookie already present in the browser, so <strong>only files the user can already view</strong> are readable. The extension does not widen access. Google denies requests for files the user has no permission to read.</p>
 
 <p>Fetched content is rendered within that tab and sent nowhere. There is no developer-operated server.</p>
+
+<p>For a local <code>.md</code> file opened with a <code>file://</code> URL, no network request occurs at all. The extension reads the text the browser has already placed in the page and formats it in place.</p>
 
 <h2>Requests caused by document content</h2>
 
@@ -207,11 +212,12 @@
 <tr><td><code>storage</code></td><td>To save the display preferences and reading position described above</td></tr>
 <tr><td><code>https://drive.google.com/*</code></td><td>To identify which file is open in the Drive preview screen and overlay the rendered view</td></tr>
 <tr><td><code>https://drive.usercontent.google.com/*</code></td><td>To fetch document contents</td></tr>
+<tr><td><code>file:///*</code></td><td>To format local <code>.md</code> files by reading the text the browser already displays. Per Chrome's rules this permission has no effect until the user turns on "Allow access to file URLs" on <code>chrome://extensions</code></td></tr>
 </tbody>
 </table>
 </div>
 
-<p>No permission to read other sites is requested. The extension does not touch browsing history, tab lists, geolocation, contacts, or keystrokes.</p>
+<p>No permission to read other sites is requested. The extension does not touch browsing history, tab lists, geolocation, contacts, or keystrokes. For local files it never enumerates, lists, or opens anything the user has not opened themselves, and it takes no action on file types other than <code>.md</code>, <code>.markdown</code>, and <code>.mkd</code>.</p>
 
 <h2>Changes to this policy</h2>
 
