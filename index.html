@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<meta name="ja-review" content="9f5d93d2a82da7ba 2026-12-20">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GDViewr プライバシーポリシー / Privacy Policy</title>
@@ -54,9 +55,9 @@
 <main>
 
 <h1 id="ja">GDViewr プライバシーポリシー</h1>
-<p class="lead">最終更新 2026 年 8 月 25 日</p>
+<p class="lead">最終更新 2026 年 12 月 20 日</p>
 
-<p>GDViewr（以下、本拡張）は、Google Drive のプレビュー画面で <code>.html</code> と <code>.md</code> のファイルを整形して表示する Chrome 拡張です。本拡張が扱う情報について説明します。</p>
+<p>GDViewr（以下、本拡張）は、Google Drive のプレビュー画面と、Gmail の添付ファイルのプレビュー画面で <code>.html</code> と <code>.md</code> のファイルを整形して表示する Chrome 拡張です。本拡張が扱う情報について説明します。</p>
 
 <div class="box">
 <p><strong>本拡張は利用者の情報を収集しません。</strong>開発者が受け取る情報はありません。分析基盤も広告も持たず、閲覧の記録を外部へ送る仕組みもありません。</p>
@@ -76,7 +77,7 @@
 </table>
 </div>
 
-<p>ファイルの識別子は Google Drive がファイルに付けている ID です。手元のファイル（<code>file://</code> で開いたもの）の場合は、そのファイルの場所を鍵にします。ファイルの中身、ファイル名、閲覧の日時は保存しません。</p>
+<p>ファイルの識別子は Google Drive がファイルに付けている ID です。手元のファイル（<code>file://</code> で開いたもの）の場合は、そのファイルの場所を鍵にします。Gmail の添付ファイルの場合は、Gmail の画面の URL に含まれるメールのスレッドの識別子と、そのメールの中での添付の番号を鍵にします。ファイルの中身、ファイル名、メールの本文や件名、閲覧の日時は保存しません。</p>
 
 <p>このほか、ブラウザを閉じるまでのあいだだけ残る領域（<code>chrome.storage.session</code> と、表示に使う枠の <code>sessionStorage</code>）に次の 2 つを置きます。資料どうしのリンクをたどるために使い、ブラウザを閉じると消えます。</p>
 
@@ -112,6 +113,8 @@
 
 <p>手元のファイル（<code>file://</code> で開いた <code>.md</code>）については、通信が一切発生しません。ブラウザがすでに画面に出しているテキストをそのまま読み取って整形します。</p>
 
+<p>Gmail の添付ファイルについても、本拡張は通信しません。利用者が Gmail で添付ファイルのプレビューを開くと、Gmail がその中身をテキストとして画面に出します。本拡張はそのテキストを読み取り、同じタブの中で整形して表示するだけです。読み取るのは利用者がプレビューを開いた添付ファイルだけで、メールの本文、件名、宛先、ほかのメールには触れません。読み取ったテキストはどこにも送らず、保存もしません。</p>
+
 <h2 id="ja-third">資料の中身によって起きる通信</h2>
 
 <p>資料そのものが外部を参照している場合、その先へ通信が発生します。本拡張が送るのではなく、資料に書かれた指定にブラウザが従うためです。</p>
@@ -137,12 +140,15 @@
 <tr><td><code>storage</code></td><td>上に書いた表示の設定・読んでいた位置と、リンクをたどるための一時的な情報を保存するため</td></tr>
 <tr><td><code>https://drive.google.com/*</code></td><td>Drive のプレビュー画面で、開かれているファイルを見分け、整形した表示を重ねるため。資料の中の相対リンクをたどるときは、いま開いているフォルダのファイル一覧も読みます</td></tr>
 <tr><td><code>https://drive.usercontent.google.com/*</code></td><td>資料の中身を取得するため</td></tr>
+<tr><td><code>https://mail.google.com/*</code>（任意）</td><td>Gmail の添付ファイルのプレビュー画面で、開かれている添付ファイルを見分け、画面に出ているテキストを読み取って整形した表示を重ねるため。インストール時には求めません。利用者が Gmail の画面で本拡張のアイコンを押し、確認に「許可」と答えたときだけ働きます。<code>chrome://extensions</code> からいつでも取り消せます</td></tr>
+<tr><td><code>activeTab</code></td><td>本拡張のアイコンを押したとき、そのタブが Gmail の画面かどうかを確かめるため。アイコンを押したタブにだけ、押したときにだけ働きます</td></tr>
+<tr><td><code>scripting</code></td><td>利用者が Gmail の権限を許可したあと、Gmail の画面で整形の処理を動かすため。許可した直後のタブでは、読み込み直さずにその場で動かします</td></tr>
 <tr><td><code>file:///*</code></td><td>手元の <code>.md</code> を整形するため。ブラウザが画面に出しているテキストを読み取ります。Chrome の決まりで、利用者が <code>chrome://extensions</code> で「ファイルの URL へのアクセスを許可する」を入れるまでこの権限は働きません</td></tr>
 </tbody>
 </table>
 </div>
 
-<p>他のサイトを読む権限は求めていません。閲覧履歴、タブの一覧、位置情報、連絡先、入力内容にも触れません。手元のファイルについては、利用者が自分で開いたもの以外を探したり一覧にしたりすることはなく、<code>.md</code> 系の拡張子以外には何もしません。</p>
+<p>ここに挙げた以外のサイトを読む権限は求めていません。閲覧履歴、タブの一覧、位置情報、連絡先、入力内容にも触れません。手元のファイルについては、利用者が自分で開いたもの以外を探したり一覧にしたりすることはなく、<code>.md</code> 系の拡張子以外には何もしません。</p>
 
 <h2 id="ja-change">このポリシーの変更</h2>
 
@@ -155,11 +161,11 @@
 <hr class="sep">
 
 <h1 id="en" lang="en">GDViewr Privacy Policy</h1>
-<p class="lead" lang="en">Last updated: 25 August 2026</p>
+<p class="lead" lang="en">Last updated: 20 December 2026</p>
 
 <div lang="en">
 
-<p>GDViewr (the extension) is a Chrome extension that renders <code>.html</code> and <code>.md</code> files inside the Google Drive preview screen. This document explains what information it handles.</p>
+<p>GDViewr (the extension) is a Chrome extension that renders <code>.html</code> and <code>.md</code> files inside the Google Drive preview screen and the Gmail attachment preview screen. This document explains what information it handles.</p>
 
 <div class="box">
 <p><strong>The extension collects no user information.</strong> The developer receives nothing. There is no analytics, no advertising, and no mechanism that sends browsing records anywhere.</p>
@@ -179,7 +185,7 @@
 </table>
 </div>
 
-<p>The file identifier is the ID that Google Drive assigns to a file. For a local file opened with a <code>file://</code> URL, its path is used as the key instead. File contents, file names, and access timestamps are not stored.</p>
+<p>The file identifier is the ID that Google Drive assigns to a file. For a local file opened with a <code>file://</code> URL, its path is used as the key instead. For a Gmail attachment, the key is the email thread identifier contained in the URL of the Gmail page together with the attachment's position within that email. File contents, file names, email bodies or subjects, and access timestamps are not stored.</p>
 
 <p>Two further items are kept in areas that last only until the browser closes (<code>chrome.storage.session</code> and the viewer frame's <code>sessionStorage</code>). They exist so links between documents can be followed, and they disappear when the browser closes.</p>
 
@@ -215,6 +221,8 @@
 
 <p>For a local <code>.md</code> file opened with a <code>file://</code> URL, no network request occurs at all. The extension reads the text the browser has already placed in the page and formats it in place.</p>
 
+<p>For Gmail attachments the extension makes no network request either. When the user opens an attachment preview in Gmail, Gmail itself places the attachment's contents on the page as text. The extension reads that text and renders it within the same tab. It reads only the attachment the user has opened in the preview, and does not touch email bodies, subjects, recipients, or any other message. The text it reads is neither transmitted nor stored.</p>
+
 <h2>Requests caused by document content</h2>
 
 <p>When a document itself references external resources, requests go to those destinations. The extension does not send them; the browser follows what the document specifies.</p>
@@ -240,12 +248,15 @@
 <tr><td><code>storage</code></td><td>To save the display preferences and reading position described above, and the short-lived information used to follow links</td></tr>
 <tr><td><code>https://drive.google.com/*</code></td><td>To identify which file is open in the Drive preview screen and overlay the rendered view. When following a relative link inside a document, the listing of the folder currently open is read as well</td></tr>
 <tr><td><code>https://drive.usercontent.google.com/*</code></td><td>To fetch document contents</td></tr>
+<tr><td><code>https://mail.google.com/*</code> (optional)</td><td>To identify which attachment is open in the Gmail attachment preview screen, read the text displayed there, and overlay the rendered view. This permission is not requested at install time. It takes effect only after the user clicks the extension icon on a Gmail page and answers "Allow" to Chrome's prompt, and it can be revoked at any time on <code>chrome://extensions</code></td></tr>
+<tr><td><code>activeTab</code></td><td>To check whether the tab is a Gmail page when the user clicks the extension icon. It applies only to that tab, only at that moment</td></tr>
+<tr><td><code>scripting</code></td><td>To run the rendering code on Gmail pages once the Gmail permission has been granted, including in the tab where it was just granted, without a reload</td></tr>
 <tr><td><code>file:///*</code></td><td>To format local <code>.md</code> files by reading the text the browser already displays. Per Chrome's rules this permission has no effect until the user turns on "Allow access to file URLs" on <code>chrome://extensions</code></td></tr>
 </tbody>
 </table>
 </div>
 
-<p>No permission to read other sites is requested. The extension does not touch browsing history, tab lists, geolocation, contacts, or keystrokes. For local files it never enumerates, lists, or opens anything the user has not opened themselves, and it takes no action on file types other than <code>.md</code>, <code>.markdown</code>, and <code>.mkd</code>.</p>
+<p>No permission to read sites other than those listed above is requested. The extension does not touch browsing history, tab lists, geolocation, contacts, or keystrokes. For local files it never enumerates, lists, or opens anything the user has not opened themselves, and it takes no action on file types other than <code>.md</code>, <code>.markdown</code>, and <code>.mkd</code>.</p>
 
 <h2>Changes to this policy</h2>
 
